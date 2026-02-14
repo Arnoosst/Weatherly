@@ -1,0 +1,203 @@
+* { margin:0; padding:0; box-sizing:border-box; font-family:sans-serif; }
+html, body { height:100%; width:100%; }
+
+body { display:flex; flex-direction:column; transition: background 0.3s, color 0.3s; }
+
+/* Header */
+header {
+    padding:10px 20px;
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    background:rgba(0,0,0,0.3);
+    backdrop-filter: blur(5px);
+    z-index:100;
+    position:relative;
+}
+
+.controls {
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    align-items:center;
+}
+
+input, button { padding:5px 10px; font-size:1rem; border-radius:5px; border:none; cursor:pointer; }
+
+button:hover { opacity:0.8; }
+
+/* Map container */
+#map {
+    position: absolute;
+    top:0; left:0; right:0; bottom:0;
+    z-index:1;  /* mapa má nižší z-index */
+}
+
+/* Horní panel radar tlačítka */
+#topPanel {
+    position: absolute;
+    top:70px;
+    left:50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.5);
+    padding: 8px 15px;
+    border-radius: 10px;
+    display: flex;
+    gap: 10px;
+    z-index: 999;  /* musí být nad mapou */
+}
+
+/* Pravý panel počasí */
+#weatherPanel {
+    position: absolute;
+    top:70px;
+    right:20px;
+    background: rgba(0,0,0,0.6);
+    color:#fff;
+    padding:15px;
+    border-radius:10px;
+    width:220px;
+    z-index: 999;  /* nad mapou */
+}
+
+
+#topPanel button {
+    font-size:1.2rem;
+    padding:5px 8px;
+    border-radius:8px;
+    background:rgba(255,255,255,0.2);
+    border:none;
+    cursor:pointer;
+}
+
+#topPanel button.active { background:#ffcc00; color:#000; }
+
+
+#dailyForecast {
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    margin-top:10px;
+}
+
+#dailyForecast div {
+    background:rgba(255,255,255,0.1);
+    padding:5px;
+    border-radius:5px;
+    text-align:center;
+}
+
+
+/* ===== Fix kontrastu v LIGHT MODE ===== */
+body.light header {
+    background: rgba(255,255,255,0.7);
+    color: #0f172a;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+}
+
+body.light #topPanel {
+    background: rgba(255,255,255,0.85);
+    color: #0f172a;
+    border: 1px solid rgba(0,0,0,0.12);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+body.light #weatherPanel {
+    background: rgba(255,255,255,0.9);
+    color: #0f172a;              /* <-- text tmavý */
+    border: 1px solid rgba(0,0,0,0.12);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+}
+
+/* Forecast položky */
+body.light #dailyForecast div {
+    background: rgba(0,0,0,0.05);
+    color: #0f172a;              /* <-- mraky, popisy atd */
+    border: 1px solid rgba(0,0,0,0.1);
+}
+
+/* Tlačítka nahoře */
+body.light #topPanel button {
+    background: rgba(0,0,0,0.05);
+    color: #0f172a;
+    border: 1px solid rgba(0,0,0,0.15);
+}
+
+body.light #topPanel button.active {
+    background: #2563eb;        /* modrá */
+    color: #fff;
+    border-color: #1d4ed8;
+}
+
+/* Inputy + buttony v headeru */
+body.light input,
+body.light button {
+    background: rgba(255,255,255,0.95);
+    color: #0f172a;             /* <-- text tmavý */
+    border: 1px solid rgba(0,0,0,0.2);
+}
+
+body.light input::placeholder {
+    color: rgba(15,23,42,0.6);
+}
+
+
+/* ===== Dark mode vylepšení ===== */
+body.dark {
+    background: radial-gradient(1200px 600px at 20% -10%, #1e293b 0%, #020617 60%);
+    color: #e5e7eb;
+}
+
+/* Header v dark módu */
+body.dark header {
+    background: rgba(2,6,23,0.6);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.6);
+}
+
+/* Horní panel (radar) */
+body.dark #topPanel {
+    background: rgba(15,23,42,0.7);
+    border: 1px solid rgba(148,163,184,0.15);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+}
+
+/* Pravý panel počasí */
+body.dark #weatherPanel {
+    background: rgba(15,23,42,0.75);
+    color: #e5e7eb;
+    border: 1px solid rgba(148,163,184,0.15);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.8);
+}
+
+/* Tlačítka nahoře */
+body.dark #topPanel button {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(148,163,184,0.25);
+    color: #e5e7eb;
+}
+
+body.dark #topPanel button.active {
+    background: #22d3ee;        /* neon tyrkys */
+    border: 1px solid #06b6d4;
+    color: #020617;
+}
+
+/* Forecast boxy */
+body.dark #dailyForecast div {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(148,163,184,0.12);
+    color: #e5e7eb;
+}
+
+/* Inputy a buttony v headeru */
+body.dark input,
+body.dark button {
+    background: rgba(255,255,255,0.08);
+    color: #e5e7eb;
+    border: 1px solid rgba(148,163,184,0.25);
+}
+
+body.dark input::placeholder {
+    color: rgba(229,231,235,0.6);
+}

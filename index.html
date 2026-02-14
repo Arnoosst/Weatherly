@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weatherly</title>
+    <link rel="stylesheet" href="style.css"/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css"/>
+</head>
+<body class="dark">
+
+<header>
+    <h1>Weatherly</h1>
+    <div class="controls">
+        <input type="text" id="cityInput" placeholder="Zadej město..."/>
+        <button id="searchBtn">Hledat</button>
+        <button id="geoBtn">📍 Moje poloha</button>
+        <button id="toggleUnitBtn">°C/°F</button>
+        <button id="toggleThemeBtn">🌙</button>
+    </div>
+</header>
+
+<!-- Horní panel -->
+<div id="topPanel">
+    <button id="rainLayer">🌧️ Déšť</button>
+    <button id="cloudLayer">☁️ Mraky</button>
+    <button id="tempLayer">🌡️ Teplota</button>
+</div>
+
+<!-- Pravý panel -->
+<div id="weatherPanel">
+    <div id="weatherResult"></div>
+    <div id="dailyForecast"></div>
+</div>
+
+<div id="map"></div>
+
+
+
+
+<script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
